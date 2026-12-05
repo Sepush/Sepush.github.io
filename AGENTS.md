@@ -15,7 +15,7 @@ Artea's personal blog for technical articles, notes, reading notes, and other wr
 ## Stack
 
 - React 19 and React Router framework mode
-- Pika `@pika-lab/react` (pinned to `0.0.1`), including `@pika-lab/react/markdown` and `@pika-lab/react/shiki`
+- Pika `@pika-lab/react` (pinned to `0.1.0`), including `@pika-lab/react/markdown` and `@pika-lab/react/shiki`
 - `lucide-react` for UI icons
 - KaTeX (`katex`) for math via Pika's `mathExtension` and `Equation`, and Shiki (`shiki`) for code highlighting via `ConfigProvider`
 - Vite+ (`vp`) for formatting and Oxlint for linting
@@ -53,7 +53,7 @@ Markdown renders directly through `@pika-lab/react/markdown` (`preset="document"
 
 ## UI behavior
 
-Use Pika components for shared controls, navigation, drawers, command palette search, cards, tags, avatars, links, empty states, results, code, markdown, timelines, page navigation, scroll containers (`ScrollArea` + `LayoutContent nativeScrollbar={false}`), and document outlines (desktop edge `Outline` + mobile `Collapse`/`Anchor`). The home route (`/`) uses a full-viewport (`100dvh`) interactive MapLibre travel map inspired by `hyoban.cc/trip/`, with Chinese vector basemap labels, teardrop markers, zoom-aware clustering, region route overlays, floating glass chrome, and a collapsible floating side panel / mobile bottom sheet backed by `ScrollArea`. Keep the three-state theme cycle (`light -> dark -> system`) and the `artea-theme` storage key, syncing `data-p-theme-mode` in `<head>` before first paint. Browser-only map behavior must remain hydration-safe.
+Use Pika components for shared controls, navigation, drawers, command palette search, cards, tags, avatars, links, empty states, results, code, markdown, timelines, page navigation, scroll containers (`ScrollArea` + `LayoutContent nativeScrollbar={false}`), and document outlines (desktop edge `Outline` + mobile `Collapse`/`Anchor`). The home route (`/`) uses a full-viewport (`100dvh`) interactive MapLibre travel map inspired by `hyoban.cc/trip/`, with Chinese vector basemap labels, teardrop markers, zoom-aware clustering, region route overlays, floating glass chrome, and a collapsible floating side panel / mobile bottom sheet backed by `ScrollArea`. Keep the three-state theme cycle (`light -> dark -> system`) and the `artea-theme` storage key alongside the built-in multi-theme preset switcher (`default` / `mono` / `glow` / `raft`, stored under `artea-theme-preset`), syncing both `data-p-theme-mode` and `data-p-theme` in `<head>` before first paint. Code blocks use Shiki dual-theme `vitesse-light` / `vitesse-dark` highlighting through Pika's `ConfigProvider`. Browser-only map behavior must remain hydration-safe.
 
 Preserve public URLs, nested post routes, the depth-three table of contents, social links, friend avatars, and the interactive travel map. Direct requests to every published route must work on GitHub Pages.
 

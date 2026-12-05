@@ -69,7 +69,7 @@ export default function Posts() {
             round
             size='small'
             checked={selectedTag === null}
-            onCheckedChange={checked => {
+            onUpdateChecked={checked => {
               if (checked) setSelectedTag(null);
             }}
           >
@@ -82,7 +82,7 @@ export default function Posts() {
               round
               size='small'
               checked={selectedTag === tag}
-              onCheckedChange={checked => setSelectedTag(checked ? tag : null)}
+              onUpdateChecked={checked => setSelectedTag(checked ? tag : null)}
             >
               {tag} ({count})
             </Tag>

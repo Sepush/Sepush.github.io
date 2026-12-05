@@ -12,15 +12,16 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import type { SearchEntry } from '../lib/content.server';
 import { formatDate } from '../lib/format';
-import { BookOpen, FileText, Home, Search, StickyNote, Sun, User, Users } from './icons';
-import { useTheme } from './theme';
+import { BookOpen, FileText, Home, Palette, Search, StickyNote, Sun, User, Users } from './icons';
+import { THEME_PRESET_OPTIONS, isThemePreset, useTheme } from './theme';
 
 const SHORTCUT = 'mod+k';
 const THEME_ACTION_KEY = 'action:cycle-theme';
+const THEME_PRESET_PREFIX = 'action:theme-preset:';
 
 export function SiteSearch({ entries, variant = 'bar' }: { entries: SearchEntry[]; variant?: 'bar' | 'icon' }) {
   const navigate = useNavigate();
-  const { cycle } = useTheme();
+  const { cycle, setPreset } = useTheme();
   const [show, setShow] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [query, setQuery] = useState('');
@@ -124,6 +125,13 @@ export function SiteSearch({ entries, variant = 'bar' }: { entries: SearchEntry[
           keywords: ['theme', 'dark', 'light', '主题', '暗色', '浅色'],
           icon: <Sun aria-hidden='true' size={15} strokeWidth={1.75} />,
         },
+        ...THEME_PRESET_OPTIONS.map(option => ({
+          key: `${THEME_PRESET_PREFIX}${option.value}`,
+          label: `切换主题风格：${option.label}`,
+          description: option.desc,
+          keywords: ['theme', 'preset', '主题', '风格', option.value, option.label],
+          icon: <Palette aria-hidden='true' size={15} strokeWidth={1.75} />,
+        })),
       ],
     };
 
@@ -140,12 +148,17 @@ export function SiteSearch({ entries, variant = 'bar' }: { entries: SearchEntry[
         cycle();
         return;
       }
+      if (typeof item.key === 'string' && item.key.startsWith(THEME_PRESET_PREFIX)) {
+        const nextPreset = item.key.slice(THEME_PRESET_PREFIX.length);
+        if (isThemePreset(nextPreset)) setPreset(nextPreset);
+        return;
+      }
       if (!item.href) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey) return;
       event.preventDefault();
       void navigate(item.href);
     },
-    [cycle, navigate],
+    [cycle, navigate, setPreset],
   );
 
   const handleUpdateShow = useCallback((next: boolean) => {
