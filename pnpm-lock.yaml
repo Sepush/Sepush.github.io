@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@pika-lab/react':
-        specifier: 0.0.7
-        version: 0.0.7(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        specifier: 0.1.0
+        version: 0.1.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@react-router/dev':
         specifier: 8.5.2
         version: 8.5.2(react-router@8.5.2(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(typescript@6.0.3)(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.0))
@@ -716,8 +716,8 @@ packages:
     resolution: {integrity: sha512-titLmukUt/h8ho7Svlf0xSBjoy2ccZKrXjpXpZCj+v6V4CJccC2KyP45BLSCMx8YIpifMyiDyUptM4+5sruKbQ==}
     engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
 
-  '@pika-lab/react@0.0.7':
-    resolution: {integrity: sha512-M1vkQ83Hr6a9i7wyiXy3MDIWo6p3dTw868Vob52pW6cia7xajPAHRzSS+rHSlrs2ZpWHhJc8lPUvxm+y1jyAPQ==}
+  '@pika-lab/react@0.1.0':
+    resolution: {integrity: sha512-q+8QehIIYNDrafq1nLKOxkVnU57er1djnNTDRwJ4a3uGCclSgiK/yBFeTg/KfoJ53jlaJV/+zASWprzjkDoeLg==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -1300,6 +1300,9 @@ packages:
 
   es-module-lexer@2.3.2:
     resolution: {integrity: sha512-poHGpORABojJJucnV9KbOavETW8lBVnphkW77ER5/BQ5Fz7oXSoCNek7IH3vR5nRjdsEz926ibFYX8KtLQmdyw==}
+
+  es-toolkit@1.53.2:
+    resolution: {integrity: sha512-iUqZ+NlwH4jUgRmXZUxFBsV/9762TQEa1O4IXLFBmDEjVHScBytKuseX23I0+v9ShZ5MYxEx6WKNzm6IPnex8g==}
 
   esbuild@0.28.1:
     resolution: {integrity: sha512-HrJrvZv5ayxBzPfwphOoNzkzOIIlifzk0KJrGK2c8R4+LKpMtpYLQeUdjnwjWv/LZlkH2laZk+4w78pi99D4Vw==}
@@ -2825,13 +2828,14 @@ snapshots:
 
   '@oxlint/plugins@1.68.0': {}
 
-  '@pika-lab/react@0.0.7(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
+  '@pika-lab/react@0.1.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
     dependencies:
       '@floating-ui/react': 0.27.20(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@juggle/resize-observer': 3.4.0
       '@lylajs/web': 3.1.0
       '@types/mdast': 4.0.4
       clsx: 2.1.1
+      es-toolkit: 1.53.2
       github-slugger: 2.0.0
       mdast-util-from-markdown: 2.1.0
       mdast-util-gfm: 3.1.0
@@ -3298,6 +3302,8 @@ snapshots:
   es-module-lexer@2.1.0: {}
 
   es-module-lexer@2.3.2: {}
+
+  es-toolkit@1.53.2: {}
 
   esbuild@0.28.1:
     optionalDependencies:

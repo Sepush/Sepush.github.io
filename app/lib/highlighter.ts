@@ -15,9 +15,11 @@ import tsx from 'shiki/langs/tsx.mjs';
 import typescript from 'shiki/langs/typescript.mjs';
 import vue from 'shiki/langs/vue.mjs';
 import yaml from 'shiki/langs/yaml.mjs';
+import vitesseDark from 'shiki/themes/vitesse-dark.mjs';
+import vitesseLight from 'shiki/themes/vitesse-light.mjs';
 
 const shikiHighlighter = createHighlighterCoreSync({
-  themes: [codeTheme],
+  themes: [vitesseLight, vitesseDark, codeTheme],
   langs: [astro, css, diff, html, javascript, json, markdown, python, shellscript, tsx, typescript, vue, yaml],
   engine: createJavaScriptRegexEngine(),
 });
@@ -29,6 +31,13 @@ export const highlighter: CodeHighlighter = {
     const lang = options.lang.trim().toLowerCase();
     if (!loadedLanguages.has(lang)) {
       throw new Error(`Unsupported language: ${options.lang}`);
+    }
+    if ('themes' in options) {
+      return shikiHighlighter.codeToTokens(code, {
+        lang,
+        themes: options.themes,
+        defaultColor: options.defaultColor,
+      });
     }
     return shikiHighlighter.codeToTokens(code, {
       lang,
